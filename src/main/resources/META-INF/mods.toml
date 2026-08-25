@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="ae2_jei_bridge"
+version="${version}"
+displayName="AE2 JEI Bridge"
+description='Server-maintained AE2 network inventory aggregation for JEI.'
+displayTest="NONE"
+[[dependencies.ae2_jei_bridge]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.ae2_jei_bridge]]
+modId="ae2"
+mandatory=true
+versionRange="[15.4,)"
+ordering="AFTER"
+side="BOTH"

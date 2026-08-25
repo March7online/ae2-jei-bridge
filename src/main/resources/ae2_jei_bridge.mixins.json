@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.ae2jeibridge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "ae2_jei_bridge.refmap.json",
+  "plugin": "com.example.ae2jeibridge.mixin.MixinConfigPlugin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [],
+  "client": [
+    "IngredientGridMixin"
+  ]
+}

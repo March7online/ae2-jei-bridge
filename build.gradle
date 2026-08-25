@@ -1,0 +1,83 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+base {
+    archivesName = 'ae2-jei-bridge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                ae2_jei_bridge {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server {
+            args '--nogui'
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'ae2_jei_bridge.refmap.json'
+}
+
+repositories {
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://modmaven.dev' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    compileOnly 'mezz.jei:jei-1.20.1-common:15.20.0.127'
+    compileOnly 'mezz.jei:jei-1.20.1-forge:15.20.0.127'
+    compileOnly 'appeng:appliedenergistics2-forge:15.4.10'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [version: project.version, minecraft_version: '1.20.1']
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            'Specification-Title': 'ae2_jei_bridge',
+            'Specification-Vendor': 'example',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': archiveVersion,
+            'Implementation-Vendor': 'example',
+            'MixinConfigs': 'ae2_jei_bridge.mixins.json'
+        ])
+    }
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+}
