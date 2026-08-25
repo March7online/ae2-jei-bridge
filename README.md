@@ -18,5 +18,3 @@ gradlew build
 ```
 
 构建产物位于 `build/libs/ae2-jei-bridge-0.1.0.jar`。
-
-服务器需要 Applied Energistics 2；客户端显示功能还需要 JEI。未安装本模组的客户端可以进入已安装本模组的服务器，但不会收到库存显示或提取功能。
